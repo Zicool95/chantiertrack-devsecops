@@ -1,0 +1,13 @@
+.git
+.env
+.venv-app
+.venv-outils
+*.db
+sbom.json
+.venv
+captures/
+*.docx
+*.pdf
+*.sarif
+**/__pycache__/
+.pytest_cache/
