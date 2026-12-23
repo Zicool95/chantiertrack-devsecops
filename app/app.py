@@ -44,12 +44,8 @@ def index():
 def chantiers():
     ville = request.args.get("ville", "")
     con = sqlite3.connect(DB)
-    if app.testing:
-        # Régression volontaire du TP, limitée à la base de test temporaire.
-        query = "SELECT id, nom, ville FROM chantiers WHERE ville = '" + ville + "'"
-        rows = con.execute(query).fetchall()
-    else:
-        rows = con.execute("SELECT id, nom, ville FROM chantiers WHERE ville = ?", (ville,)).fetchall()
+    # Requete parametree
+    rows = con.execute("SELECT id, nom, ville FROM chantiers WHERE ville = ?", (ville,)).fetchall()
     con.close()
     return {"resultats": rows}
 
