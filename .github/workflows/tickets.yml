@@ -1,0 +1,22 @@
+name: Tickets
+on:
+  pull_request:
+    types: [opened, edited, reopened]
+permissions:
+  contents: read
+jobs:
+  titre:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Afficher le titre
+        env:
+          TITRE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$TITRE"
+      - name: Vérifier la configuration sans déployer
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "Déploiement non configuré"
+          fi
