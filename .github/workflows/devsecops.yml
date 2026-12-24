@@ -120,7 +120,7 @@ jobs:
           docker build -t chantiertrack:test .
           docker run -d --name app -p 127.0.0.1:5000:5000 \
             -e SECRET_KEY=test -e ADMIN_PASSWORD=test -e DB_PATH=/tmp/c.db chantiertrack:test
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:5000/
+          curl --retry 15 --retry-all-errors --max-time 4 --retry-delay 1 -fsS http://127.0.0.1:5000/
       - name: Analyse passive ZAP
         run: |
           mkdir -p zap
