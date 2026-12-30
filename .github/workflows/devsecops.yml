@@ -101,7 +101,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-      - uses: bridgecrewio/checkov-action@172e92467db810283fc976574dcdd08a704bc432 # v12
+      - uses: bridgecrewio/checkov-action@13f0728da4f4b0f911cd01a766dd929ba15d6604 # v12
         with:
           directory: infra
           soft_fail: true
